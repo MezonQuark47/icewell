@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.key
+*.keystore
+*.local
+.DS_Store
+__pycache__/
