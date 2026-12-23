@@ -116,7 +116,9 @@ void main() {
   float clear = vMood.x * 0.45;
   if (hero > 0.5 && n.z > 0.5) {
     float wiped = texture2D(uWipe, vP.xy / (HALF.xy * 2.0) + 0.5).r;
-    clear = max(clear, wiped * 1.15);
+    // the frost never hides the yeti of the block one is looking at
+    float window = 1.0 - smoothstep(0.28, 0.66, length(vP.xy));
+    clear = max(clear, max(wiped * 1.15, window * 0.70));
   }
   frost = clamp(frost * (1.0 - clear), 0.0, 1.0);
 
