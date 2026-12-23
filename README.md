@@ -6,7 +6,7 @@ Freeze SUI or LOFI behind a promise until the day you pick. Keep it, and every c
 
 ![A glacier valley at dusk: yetis asleep in blocks of ice, a stream and a stone well](public/still.webp)
 
-**[Open Icewell](https://mezonquark47.github.io/icewell/)**
+**[Open Icewell](https://mezonquark47.github.io/icewell/)** or [watch the film](https://youtu.be/KgM1CsOizQc) (3 minutes)
 
 Made for CLAY Hackathon III. It runs on Sui testnet with test coins and is not affiliated with the Lofi Foundation.
 
