@@ -20,11 +20,12 @@ const FEES = UNIT / 50n;
 
 type When = 'minute' | 'week' | 'month' | 'year' | 'other';
 
+/** These start when the coins go in. The other two are days on the calendar. */
+const LENGTHS: Partial<Record<When, number>> = { minute: 60_000, week: 7 * DAY, month: 30 * DAY };
+
 function dayOf(when: When, other: string) {
-  const now = Date.now();
-  if (when === 'minute') return now + 60_000;
-  if (when === 'week') return now + 7 * DAY;
-  if (when === 'month') return now + 30 * DAY;
+  const length = LENGTHS[when];
+  if (length) return Date.now() + length;
   if (when === 'year') return new Date(2027, 11, 31, 23, 59).getTime();
   return other ? new Date(`${other}T12:00`).getTime() : NaN;
 }
@@ -84,7 +85,7 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!account) return connect();
-    // a minute counts from now, not from when it was picked
+    const length = LENGTHS[when];
     const thawsAt = dayOf(when, other);
     const reason = problem(thawsAt);
     setWrong(reason);
@@ -95,6 +96,7 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
       let letter = new Uint8Array();
       if (sealed && pages > 0) {
         say('Sealing the note');
+        // the moment is part of the seal, so a note can't wait for the wallet like the ice does
         letter = await seal(note.trim(), { opensAt: thawsAt, reader: reader === 'one' ? receiver : null });
       }
       say('Waiting for your wallet');
@@ -103,7 +105,7 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
         amount: frozen,
         receiver,
         shareBps: Number(bps),
-        thawsAt,
+        thaws: length ? { after: length } : { at: thawsAt },
         promise: promise.trim(),
         note: letter,
         yeti: print === 'ready' ? yeti : 0,
@@ -230,7 +232,7 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
           {frozen !== null && frozen > 0n && (
             <dl className="deal">
               <div>
-                <dt>Kept until {when === 'minute' ? 'then' : Number.isFinite(until) ? day(until, 'short') : 'that day'}</dt>
+                <dt>Kept {when === 'minute' ? 'for one minute' : `until ${Number.isFinite(until) ? day(until, 'short') : 'that day'}`}</dt>
                 <dd>{back} {gift ? 'goes to them' : 'comes back'}</dd>
               </div>
               <div>
@@ -240,7 +242,7 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
             </dl>
           )}
           {wrong && <p className="wrong" role="alert">{wrong}</p>}
-          <button className="button wide" disabled={busy} title={Number.isFinite(until) ? moment(until) : undefined}>
+          <button className="button wide" disabled={busy} title={LENGTHS[when] ? 'The time starts when the coins go in' : Number.isFinite(until) ? moment(until) : undefined}>
             {busy ? 'Freezing' : account ? 'Freeze it' : 'Connect a wallet to freeze it'}
           </button>
           <p className="hint">

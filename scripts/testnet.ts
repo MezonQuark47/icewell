@@ -174,7 +174,7 @@ const steps: Record<string, (argument: string | undefined) => Promise<void>> = {
         amount: BigInt(Math.round(block.units * 1000)) * (UNIT / 1000n),
         receiver: me,
         shareBps: block.bps,
-        thawsAt,
+        thaws: { at: thawsAt },
         promise: block.promise,
         note: sealed ? await sealNote(client, d, block.note!, { opensAt: thawsAt, reader: null }) : new Uint8Array(),
         yeti: block.yeti ?? 0,

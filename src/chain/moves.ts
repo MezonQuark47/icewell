@@ -7,7 +7,8 @@ export type Terms = {
   amount: bigint;
   receiver: string;
   shareBps: number;
-  thawsAt: number;
+  /** A fixed moment, or a length that starts when the coins go in. */
+  thaws: { at: number } | { after: number };
   promise: string;
   /** Sealed bytes, empty for none. */
   note: Uint8Array;
@@ -17,6 +18,13 @@ export type Terms = {
 /** The network does not take stakes below 1 SUI. */
 export const canEarn = (coin: Coin, amount: bigint) => coin === 'SUI' && amount >= UNIT;
 
+/** The chain adds a length to its own clock, so the time somebody takes in the wallet window is not lost. */
+function dayOf(tx: Transaction, thaws: Terms['thaws']) {
+  if ('at' in thaws) return tx.pure.u64(thaws.at);
+  const now = tx.moveCall({ target: '0x2::clock::timestamp_ms', arguments: [tx.object.clock()] });
+  return tx.moveCall({ target: '0x1::u64::saturating_add', arguments: [now, tx.pure.u64(thaws.after)] });
+}
+
 export function freeze(d: Deployment, terms: Terms, validator: string) {
   const tx = new Transaction();
   const agreed = tx.moveCall({
@@ -24,7 +32,7 @@ export function freeze(d: Deployment, terms: Terms, validator: string) {
     arguments: [
       tx.pure.address(terms.receiver),
       tx.pure.u64(terms.shareBps),
-      tx.pure.u64(terms.thawsAt),
+      dayOf(tx, terms.thaws),
       tx.pure.string(terms.promise),
       tx.pure.vector('u8', terms.note),
       tx.pure.u64(terms.yeti),

@@ -60,7 +60,7 @@ for (let i = 0; i < count; i += 1) {
     amount: BigInt(Math.round(amounts[(i * 7) % 10]! * 1000)) * (UNIT / 1000n),
     receiver: key.toSuiAddress(),
     shareBps: [500, 1_000, 2_500][i % 3]!,
-    thawsAt: short(i) ? Date.now() + 13_000 : Date.now() + (3 + ((i * 37) % 400)) * day,
+    thaws: { after: short(i) ? 13_000 : (3 + ((i * 37) % 400)) * day },
     promise: promises[i % promises.length]!,
     note: new Uint8Array(),
     yeti: 0,

@@ -67,7 +67,7 @@ const terms = (change: Partial<Terms>): Terms => ({
   amount: 300n * UNIT,
   receiver: maker.toSuiAddress(),
   shareBps: 1_000,
-  thawsAt: start + 47_000,
+  thaws: { at: start + 47_000 },
   promise: 'I will not sell in 2027',
   note: new Uint8Array(),
   yeti: 0,
@@ -85,7 +85,7 @@ await send(client, maker, sipLofi(d, maker.toSuiAddress()));
 const gift = await frost({
   amount: UNIT / 10n,
   receiver: friend.toSuiAddress(),
-  thawsAt: Date.now() + 15_000,
+  thaws: { at: Date.now() + 15_000 },
   note: new Uint8Array([1, 2, 3]),
   yeti: 758,
 });
@@ -150,10 +150,13 @@ const escape = new Transaction();
 escape.transferObjects([ages[0]!.objectId], friend.toSuiAddress());
 await refuses('an ice age cannot be transferred', '', maker, escape);
 
-const again = terms({ amount: UNIT / 10n, thawsAt: Date.now() + 60_000 });
-const { events } = await send(client, maker, freeze(d, again, validator));
+const slow = freeze(d, terms({ amount: UNIT / 10n, thaws: { after: 60_000 } }), validator);
+await until(Date.now() + 5_000);
+const { events } = await send(client, maker, slow);
 const frozen = events.find((event) => event.eventType.endsWith('::ice::IceFrozen'))!;
 check('the event of a new block starts with its number', bcs.u64().parse(frozen.bcs.slice(0, 8)), 6);
+const minute = await look(6);
+check('a minute starts when the coins go in', minute.thawsAt - minute.frozenAt, 60_000);
 
 const interest = Number(melted.water) / Number(300n * UNIT);
 console.log(`meltwater of 300 SUI after three short epochs: ${melted.water} MIST (${(interest * 100).toFixed(4)}%)`);
