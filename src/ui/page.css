@@ -172,13 +172,13 @@ form { display: grid; gap: 0.95rem; }
 .choice input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--snow); }
 .choice input:focus-visible + span { outline: 3px solid var(--ember); outline-offset: 2px; }
 .day { margin-top: -0.6rem; }
-.ticks { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
-.tick { display: flex; gap: 0.6rem; align-items: center; cursor: pointer; font-size: 0.96rem; }
+.ticks { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+.tick { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; font-size: 0.94rem; }
 .tick input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
 .act { position: sticky; bottom: -1.2rem; margin: 0 -0.4rem -1.2rem; padding: 0 0.4rem 0.9rem; background: #e2eef3; }
 .act .hint { margin-top: 0.55rem; }
 .act .wrong { margin-bottom: 0.7rem; }
-.deal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; padding: 0.7rem 0 0.85rem; border-top: 1px solid var(--rim); }
+.deal { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 1.4rem; padding: 0.7rem 0 0.85rem; border-top: 1px solid var(--rim); }
 .deal dt { font-size: 0.86rem; color: #3d6070; }
 .deal dd { font-weight: 580; font-size: 0.96rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .wrong { color: var(--clay); font-weight: 560; font-size: 0.96rem; }
@@ -237,6 +237,18 @@ dialog p { font-size: 0.96rem; }
 .wallets :is(button, a) { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.75rem 0; font-weight: 540; text-align: left; text-decoration: none; }
 .wallets :is(button, a):hover { color: var(--deep); }
 .wallets img { border-radius: 0.3rem; }
+
+/* A laptop leaves the form little height. Nothing of it may end up behind the button. */
+@media (max-height: 820px) {
+  .slab { padding-top: 4.4rem; }
+  .slab h2 { margin-bottom: 0.7rem; }
+  .shut { top: 4.15rem; }
+  form { gap: 0.6rem; }
+  .deal { padding: 0.5rem 0 0.6rem; }
+}
+@media (max-height: 690px) {
+  .act { position: static; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .melt { animation: none; font-variation-settings: 'YEAR' 2024; }

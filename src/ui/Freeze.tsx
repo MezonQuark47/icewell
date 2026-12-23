@@ -180,19 +180,19 @@ export function Freeze({ promise: first, money, close, connect, say, play, recou
             <input type="checkbox" checked={gift} onChange={(event) => setGift(event.target.checked)} />
             <span>It’s a gift</span>
           </label>
+          {canSeal && (
+            <label className="tick">
+              <input type="checkbox" checked={sealed} onChange={(event) => setSealed(event.target.checked)} />
+              <span>Seal a note</span>
+            </label>
+          )}
           <label className="tick">
             <input type="checkbox" checked={mystic} onChange={(event) => {
               setMystic(event.target.checked);
               if (!event.target.checked) setYeti(0);
             }} />
-            <span>Freeze my Mystic Yeti too</span>
+            <span>Add a Mystic Yeti</span>
           </label>
-          {canSeal && (
-            <label className="tick">
-              <input type="checkbox" checked={sealed} onChange={(event) => setSealed(event.target.checked)} />
-              <span>Seal a note inside</span>
-            </label>
-          )}
         </div>
         {gift && (
           <label className="field">
