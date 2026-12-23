@@ -1,0 +1,9 @@
+{
+  "network": "testnet",
+  "rpc": "https://fullnode.testnet.sui.io:443",
+  "icewell": "0x35e2f9e4d1d32e32b5545a9aea0382299ce2e28d761ddd163cb36055dd0f5fc1",
+  "well": "0x8428fb92adfc377b49bc3be4b764f707ce142d3e9ee197d133e042e1e43b297a",
+  "lofi": "0xe44db7b2d837b07fd00d5f9cd7548785971e7c66388fd1e7d0a35be042f8af42",
+  "tap": "0xec0ddb4532a07b5eb8ec2646343d2d8c7166dc02058abdede868d41cf02582bf",
+  "publisher": "0x2a505634f1c0cf4e69ea63ce36281f14a5fdb0474929ceeb9dd99650a8345c80"
+}
