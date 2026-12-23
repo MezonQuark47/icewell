@@ -88,7 +88,7 @@ cd move/icewell && sui move test --build-env testnet
 ## Good to know
 
 - The contracts have tests but no audit. Use test coins.
-- The first 21 blocks are examples and tests of ours, so that the valley is not empty.
+- The first 30 blocks are examples and tests of ours, so that the valley is not empty.
 - On testnet the well pays out to an address of ours. On mainnet it should be the Lofi Foundation's, if they want it.
 - LOFI only exists on mainnet, so the page hands out a worthless test coin with that name.
 - Staking on testnet earns about 0.1% a year, so the meltwater of a small block is counted in MIST.
