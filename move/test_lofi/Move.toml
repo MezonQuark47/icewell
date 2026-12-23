@@ -1,0 +1,3 @@
+[package]
+name = "test_lofi"
+edition = "2024"
