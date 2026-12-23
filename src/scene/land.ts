@@ -196,13 +196,24 @@ export function makeBaked(shared: Shared, geometry: THREE.BufferGeometry, map: T
       uniform sampler2D uMap;
       varying vec2 vUv;
       varying vec3 vWorld;
+      // laid on from three sides, so that it does not stretch where the ice is steep
+      vec4 crust(vec3 p, vec3 side) {
+        return texture2D(uDetail, p.zy) * side.x + texture2D(uDetail, p.xz) * side.y + texture2D(uDetail, p.xy) * side.z;
+      }
       void main() {
         vec3 c = light(texture2D(uMap, vUv).rgb);
         float reach = distance(cameraPosition, vWorld);
         #ifdef ICE
-          vec4 rough = texture2D(uDetail, vUv * vec2(26.0, 8.0));
-          vec4 fine = texture2D(uDetail, vUv * vec2(120.0, 30.0));
-          c *= 1.0 + ((rough.b - 0.5) * 0.30 + (fine.b - 0.5) * 0.34) * (1.0 - smoothstep(8.0, 60.0, reach));
+          vec3 side = pow(abs(normalize(cross(dFdx(vWorld), dFdy(vWorld)))), vec3(4.0));
+          side /= side.x + side.y + side.z;
+          vec4 wide = crust(vWorld * 0.085, side);
+          vec4 rough = crust(vWorld * 0.33, side);
+          vec4 fine = crust(vWorld * 1.3, side);
+          c *= 1.04 + (wide.r - 0.5) * 0.9 + (rough.r - 0.5) * 1.5 + (rough.b - 0.5) * 0.5;
+          c *= 1.0 + (fine.r - 0.5) * 0.8 * (1.0 - smoothstep(14.0, 46.0, reach));
+          float crack = (1.0 - smoothstep(0.0, 0.16, wide.a)) * smoothstep(0.42, 0.62, rough.b);
+          crack += 0.45 * (1.0 - smoothstep(0.0, 0.20, rough.a));
+          c *= mix(vec3(1.0), vec3(0.62, 0.78, 0.88), crack);
           // old ice swallows red: the darker it is, the deeper the light has been
           float bright = dot(c, vec3(0.3, 0.5, 0.2));
           float deep = 1.0 - smoothstep(0.10, 0.80, bright);
