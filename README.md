@@ -28,7 +28,7 @@ Or crack the ice before the minute is over and watch your share run down to the 
 | Well gets | the staking rewards | the agreed share and the staking rewards |
 | Badge | an Ice Age | none |
 
-The share is set at the start, from 1% to 50%. The day can be 10 seconds to 10 years away. A block can be a present: the receiver is then somebody else, and the maker can still break it until the day.
+The share is set at the start, from 1% to 50%. The day can be 10 seconds to 10 years away. A length like a week starts when the coins go in: the same transaction adds it to the clock of the chain, so nobody loses time in the wallet window. A block can be a present: the receiver is then somebody else, and the maker can still break it until the day.
 
 ## The contract
 
@@ -52,7 +52,7 @@ On Sui testnet:
 
 ### Sealed notes
 
-A block can carry a note that opens on the day, for the receiver only or for everyone. It is encrypted in the browser with [Seal](https://seal-docs.wal.app) and stored in the block. Four key servers of four operators hold the lock, and two of them have to agree that the moment has come. That is also the limit of the promise: two operators who break the rules together could read a note early.
+A block can carry a note that opens on the day, for the receiver only or for everyone. It is encrypted in the browser with [Seal](https://seal-docs.wal.app) and stored in the block. Four key servers of four operators hold the lock, and two of them have to agree that the moment has come. The moment is part of the seal and is set before the wallet opens, so with a length like a week the servers can hand out the key some seconds before the ice thaws. The page waits for the ice. Two of four is also the limit of the promise: two operators who break the rules together could read a note early.
 
 ## The page
 
