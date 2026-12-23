@@ -39,7 +39,9 @@ Four small modules in [`move/icewell`](move/icewell/sources):
 - **`ice_age`** is the badge. It has no `store` and no function that moves it.
 - **`note`** decides who may open a sealed note, and when.
 
-There is no admin function and no fee. Every block is a shared object whose address is derived from the well and the block number, so the page finds block 12 without an indexer.
+There is no admin function and no fee. The right to upgrade the contracts was [burned on December 23](https://suiscan.xyz/testnet/tx/Cp3MySdbLfemJoTqmd58mSciFpbqhAaWCJ5JHMzKMWZe), so nobody can change them anymore, not even us. All we can still edit is how wallets show the badge and the test coin.
+
+Every block is a shared object whose address is derived from the well and the block number, so the page finds block 12 without an indexer.
 
 On Sui testnet:
 
@@ -88,7 +90,7 @@ cd move/icewell && sui move test --build-env testnet
 ## Good to know
 
 - The contracts have tests but no audit. Use test coins.
-- The first 30 blocks are examples and tests of ours, so that the valley is not empty.
+- The first 31 blocks are examples and tests of ours, so that the valley is not empty.
 - On testnet the well pays out to an address of ours. On mainnet it should be the Lofi Foundation's, if they want it.
 - LOFI only exists on mainnet, so the page hands out a worthless test coin with that name.
 - Staking on testnet earns about 0.1% a year, so the meltwater of a small block is counted in MIST.
