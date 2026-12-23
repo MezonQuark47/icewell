@@ -61,9 +61,11 @@ export class Plants {
           // a feather of small leaflets on both sides of a stalk
           vec2 p = vUv - vec2(0.5, 0.0);
           float row = p.y * 9.0;
-          float width = 0.40 * sqrt(max(sin(3.14159 * clamp(p.y * 1.02, 0.0, 1.0)), 0.0));
+          // from afar the leaflets run together into one slim leaf
+          float near = 1.0 - smoothstep(0.10, 0.22, fwidth(row));
+          float width = mix(0.24, 0.40, near) * sqrt(max(sin(3.14159 * clamp(p.y * 1.02, 0.0, 1.0)), 0.0));
           float leaflet = 1.0 - smoothstep(0.24, 0.40, abs(fract(row - abs(p.x) * 2.4) - 0.5));
-          float shape = step(abs(p.x), width) * leaflet;
+          float shape = step(abs(p.x), width) * mix(1.0, leaflet, near);
           if (max(shape, step(abs(p.x), 0.018)) < 0.5) discard;
           vec3 v = normalize(vWorld - cameraPosition);
           float through = pow(max(dot(v, uSun), 0.0), 3.0);
