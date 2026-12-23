@@ -93,6 +93,6 @@ cd move/icewell && sui move test --build-env testnet
 - LOFI only exists on mainnet, so the page hands out a worthless test coin with that name.
 - Staking on testnet earns about 0.1% a year, so the meltwater of a small block is counted in MIST.
 
-## Credits
+## License and credits
 
-[Climate Crisis](https://github.com/dancoull/ClimateCrisis) and [Geologica](https://github.com/googlefonts/geologica) are under the SIL Open Font License. three.js and React are MIT, the Mysten Labs SDKs Apache 2.0. Mystic Yeti pictures belong to their creators.
+The code and the art made for this project are under the [MIT License](LICENSE). [Climate Crisis](https://github.com/dancoull/ClimateCrisis) and [Geologica](https://github.com/googlefonts/geologica) are under the SIL Open Font License. three.js and React are MIT, the Mysten Labs SDKs Apache 2.0. LOFI and the Mystic Yeti pictures belong to their creators.
