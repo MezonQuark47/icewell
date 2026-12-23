@@ -152,6 +152,7 @@ export function Story({ well, hidden }: { well: Well | null; hidden: boolean }) 
           <footer>
             <p>Made for CLAY Hackathon III. Not affiliated with the Lofi Foundation.</p>
             <p>
+              <a href="https://youtu.be/KgM1CsOizQc" target="_blank" rel="noreferrer">Film</a>
               <a href={explorer('object', deployment.icewell)} target="_blank" rel="noreferrer">Contract</a>
               <a href="https://github.com/MezonQuark47/icewell" target="_blank" rel="noreferrer">Code</a>
             </p>
