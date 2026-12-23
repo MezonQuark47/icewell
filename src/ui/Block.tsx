@@ -39,6 +39,8 @@ export function Block({ number, ice, well, close, connect, say, play }: {
 
   const mine = account?.address === ice.maker;
   const due = now >= ice.thawsAt;
+  // a note is sealed before the wallet opens, so its own moment can be some seconds earlier
+  const opensAt = Math.max(ice.thawsAt, lock?.opensAt ?? 0);
   const cost = share(ice.amount, ice.shareBps);
 
   async function act(kind: 'thaw' | 'crack') {
@@ -130,7 +132,7 @@ export function Block({ number, ice, well, close, connect, say, play }: {
           <div>
             <dt>Sealed note</dt>
             <dd>
-              {now < lock.opensAt ? `opens on ${day(lock.opensAt)}` : 'can be opened'},{' '}
+              {now < opensAt ? `opens on ${day(opensAt)}` : 'can be opened'},{' '}
               {lock.reader === null ? 'for everyone' : lock.reader === account?.address ? 'only for you' : `only for ${short(lock.reader)}`}
             </dd>
           </div>
@@ -142,7 +144,7 @@ export function Block({ number, ice, well, close, connect, say, play }: {
       </dl>
 
       {letter && <p className="letter">{letter}</p>}
-      {!letter && lock && now >= lock.opensAt && (lock.reader === null || lock.reader === account?.address) && (
+      {!letter && lock && now >= opensAt && (lock.reader === null || lock.reader === account?.address) && (
         <button type="button" className="line" disabled={reading} onClick={read}>{reading ? 'Asking the key servers' : 'Open the note'}</button>
       )}
       {wrong && <p className="wrong" role="alert">{wrong}</p>}
